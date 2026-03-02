@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const features = [
   {
     title: "Metris AI",
@@ -57,7 +59,17 @@ export function Features() {
                 </h3>
                 <p className="mt-2 text-sm text-neutral-600">{feature.text}</p>
               </div>
-              <span className="mt-4 text-xs font-medium text-neutral-400">→</span>
+              <div className="mt-4 flex flex-1 items-end">
+                <div className="relative h-20 w-full overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50">
+                  <Image
+                    src={`/features/${feature.title}.png`}
+                    alt={feature.title}
+                    fill
+                    className="object-contain p-3"
+                    sizes="(min-width: 1024px) 200px, 33vw"
+                  />
+                </div>
+              </div>
             </div>
           ))}
         </div>

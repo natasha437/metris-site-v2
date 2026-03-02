@@ -44,14 +44,40 @@ export function WhySwitch() {
               key={comp.competitor}
               className="grid gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 shadow-sm shadow-black/5 sm:grid-cols-2"
             >
-              <div>
-                <h3 className="text-sm font-semibold text-neutral-900">
+              <div
+                className={
+                  comp.competitor === "Portals & Excel"
+                    ? "rounded-xl bg-[#2108e3] p-5 text-white"
+                    : ""
+                }
+              >
+                <h3
+                  className={
+                    comp.competitor === "Portals & Excel"
+                      ? "text-sm font-semibold text-white"
+                      : "text-sm font-semibold text-neutral-900"
+                  }
+                >
                   {comp.competitor}
                 </h3>
-                <ul className="mt-4 space-y-2 text-sm text-neutral-700">
+                <ul
+                  className={
+                    comp.competitor === "Portals & Excel"
+                      ? "mt-4 space-y-2 text-sm text-white/90"
+                      : "mt-4 space-y-2 text-sm text-neutral-700"
+                  }
+                >
                   {comp.pain.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="mt-0.5 text-red-500">×</span>
+                      <span
+                        className={
+                          comp.competitor === "Portals & Excel"
+                            ? "mt-0.5 text-white"
+                            : "mt-0.5 text-red-500"
+                        }
+                      >
+                        ×
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}

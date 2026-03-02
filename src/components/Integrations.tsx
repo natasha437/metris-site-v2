@@ -1,3 +1,37 @@
+import Image from "next/image";
+
+const integrations = [
+  "Argand Solutions",
+  "ASL",
+  "Juggle Energy",
+  "AlsoEnergy",
+  "Fox ESS",
+  "Deepki",
+  "Fronius",
+  "Meteocontrol",
+  "Passiv",
+  "Huawei",
+  "GreenPowerMonitor",
+  "Solis",
+  "MeterManage",
+  "Microsoft Teams",
+  "SMA",
+  "Sinapsi",
+  "Sage",
+  "Slack",
+  "SolaX Power",
+  "SolarEdge",
+  "Simpro",
+  "Stark",
+  "MeterOnline",
+  "SunAccounts",
+  "Sungrow",
+  "Stripe",
+  "Solar-Log",
+  "Xero",
+  "Solargis",
+];
+
 export function Integrations() {
   return (
     <section className="bg-neutral-50">
@@ -12,12 +46,18 @@ export function Integrations() {
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {Array.from({ length: 12 }).map((_, index) => (
+          {integrations.map((name) => (
             <div
-              key={index}
-              className="flex h-24 items-center justify-center rounded-xl border border-neutral-200 bg-white text-xs font-medium text-neutral-500"
+              key={name}
+              className="flex h-24 items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white"
             >
-              Integration
+              <Image
+                src={`/logos/${name}.png`}
+                alt={name}
+                width={50}
+                height={50}
+                className="h-[50px] w-[50px] object-contain"
+              />
             </div>
           ))}
         </div>
